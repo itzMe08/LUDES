@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LUDES – Sebelum makanannya ludes</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{colors:{volt:'#C8F135',night:'#0D0D0D',rescue:'#FF5A1F',amber:'#FFB020',mint:'#1FD6A0',paper:'#F4F4EE'},
+fontFamily:{display:['"Bebas Neue"','Impact','sans-serif'],body:['"Space Grotesk"','system-ui','sans-serif'],mono:['"Space Mono"','ui-monospace','monospace']}}}}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#0D0D0D;--panel:#161616;--line:#2a2f1a;--text:#F4F4EE;--muted:#a9ab9f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
+.panel{background:var(--panel);border:1px solid var(--line)}
+.muted{color:var(--muted)}
+.tick{animation:tick 1s steps(1) infinite}
+@keyframes tick{50%{opacity:.35}}
+.sweep{transform-origin:50px 50px;animation:sweep 60s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.tick,.sweep{animation:none}html{scroll-behavior:auto}}
+.chip{font-family:'Space Mono',monospace;font-size:.8rem;padding:.45rem .9rem;border-radius:999px;border:1px solid #3b4223;color:#F4F4EE;background:transparent;cursor:pointer}
+.chip[aria-pressed=true]{background:#C8F135;color:#0D0D0D;border-color:#C8F135}
+.marq{display:flex;gap:3rem;width:max-content;animation:marq 40s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marq{animation:none}}
+input[type=range]{padding:0;accent-color:#C8F135;border:0;background:transparent}
+.wa{background:#25D366;color:#0D0D0D}
+.shk{animation:shk .8s}
+@keyframes shk{10%,50%,90%{transform:rotate(-8deg) scale(1.05)}30%,70%{transform:rotate(8deg) scale(1.05)}}
+.rv{opacity:0;animation:rv .5s forwards}
+@keyframes rv{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+[hidden]{display:none!important}
+.pin{cursor:pointer}
+*{-webkit-tap-highlight-color:transparent}
+.bn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;font-family:'Space Mono',monospace;font-size:10px;color:#a9ab9f;transition:color .2s}
+.bn svg{width:22px;height:22px}
+.bn.on{color:#C8F135}
+.bn.cta .cb{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin-top:-22px;border-radius:50%;background:#C8F135;color:#0D0D0D;box-shadow:0 6px 18px rgba(200,241,53,.35);border:4px solid #0D0D0D;transition:transform .2s}
+.bn.cta:active .cb{transform:scale(.92)}
+.bn.cta.on{color:#C8F135}
+@media (max-width:767px){.wa-fab{display:none}body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+.mc{position:relative;overflow:hidden;border-radius:16px;padding:1.1rem 1.2rem;color:#0D0D0D;background:linear-gradient(135deg,#C8F135,#a3d12a 60%,#C8F135);box-shadow:0 12px 30px rgba(200,241,53,.15);transition:transform .15s ease-out;will-change:transform}
+.mc::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.mc.done{animation:stamp .6s}
+@keyframes stamp{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.role{position:relative}
+.role[aria-pressed=true]::after{content:"\2713";position:absolute;top:10px;right:12px;width:26px;height:26px;border-radius:50%;background:#C8F135;color:#0D0D0D;font-weight:700;display:flex;align-items:center;justify-content:center}
+.wz-pane.on .role{animation:rv .5s backwards}
+.wz-pane.on .role:nth-child(2){animation-delay:.12s}
+.wz-pane.on .role[aria-pressed=true]{animation:pop .35s}
+@media (prefers-reduced-motion:reduce){.mc::after{animation:none;display:none}.mc.done,.wz-pane.on .role,.wz-pane.on .role[aria-pressed=true]{animation:none}}
+input[type=range]{height:32px}
+@media (max-width:640px){
+h1.font-display{font-size:4.2rem!important}
+h2.font-display{font-size:2.6rem!important}
+.panel .font-display.text-6xl{font-size:2.9rem}
+.panel .font-display.text-5xl{font-size:2.6rem}
+#d3,#m2{font-size:1.5rem!important}
+.btn{min-height:46px}
+.chip{min-height:40px;padding:.5rem 1rem}
+input,select{font-size:16px;min-height:46px}
+#md{align-items:flex-end;padding:0}
+#md>div{max-width:none;border-radius:20px 20px 0 0;padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));max-height:88vh}
+body{overflow-x:clip}
+}.pin:focus-visible{outline:none}.pin:focus-visible circle:nth-child(2){stroke:#fff;stroke-width:2}
+@media (prefers-reduced-motion:reduce){.shk{animation:none}.rv{animation:none;opacity:1}}
+.wz-pane{display:none}.wz-pane.on{display:block;animation:wzin .45s cubic-bezier(.2,.8,.2,1)}
+.wz-pane.back.on{animation-name:wzback}
+@keyframes wzin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes wzback{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.pg{flex:1;height:4px;border-radius:4px;background:#2a2f1a;overflow:hidden;position:relative}
+.pg::after{content:"";position:absolute;inset:0;background:#C8F135;transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.pg.on::after{transform:scaleX(1)}
+.role{text-align:left;border:1.5px solid #3b4223;border-radius:12px;padding:1.1rem;background:#0D0D0D;color:inherit;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;width:100%}
+.role:hover{transform:translateY(-3px);border-color:#C8F135}
+.role[aria-pressed=true]{border-color:#C8F135;box-shadow:0 0 0 4px rgba(200,241,53,.18);animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.03)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.ring{stroke-dasharray:264;stroke-dashoffset:264;animation:draw .9s .1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bolt{opacity:0;transform-origin:50px 50px;animation:boltin .4s .8s forwards}
+@keyframes boltin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.cf{position:absolute;left:50%;top:30%;width:8px;height:8px;border-radius:2px;opacity:0;animation:cf 1.1s .85s ease-out forwards}
+@keyframes cf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.pulse{animation:pls 1.6s infinite}
+@keyframes pls{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}100%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+@media (prefers-reduced-motion:reduce){.wz-pane.on,.shake,.pulse,.role[aria-pressed=true]{animation:none}.ring,.bolt{animation:none;stroke-dashoffset:0;opacity:1}.cf{display:none}}
+.wa-fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:.5rem;padding:.75rem 1rem;border-radius:999px;font-weight:700;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #C8F135;outline-offset:3px}
+input,select{background:#0D0D0D;border:1px solid #3b4223;color:#F4F4EE;border-radius:6px;padding:.75rem .9rem;width:100%;font-family:inherit}
+.btn{display:inline-block;font-family:"Space Mono",monospace;font-weight:700;padding:.85rem 1.4rem;border-radius:6px;cursor:pointer;border:0;transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+
+/* ikon mobile */
+.mi{display:flex;align-items:center;gap:.7rem;min-height:48px}
+.mi svg{width:20px;height:20px;flex:none;color:#C8F135}
+.fi{display:none}
+@media (max-width:767px){
+.fc{display:flex;align-items:flex-start;gap:1rem}
+.fi{display:flex;flex:none;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:rgba(200,241,53,.1);border:1px solid #3b4223;color:#C8F135}
+.fi svg{width:24px;height:24px}
+.fc:nth-of-type(3) .fi{color:#FFB020;background:rgba(255,176,32,.1)}
+.fc:nth-of-type(4) .fi{color:#FF5A1F;background:rgba(255,90,31,.1)}
+.fc:nth-of-type(5) .fi{color:#1FD6A0;background:rgba(31,214,160,.1)}
+.fc .font-display{font-size:2rem!important}
+}
+/* bubble Kak Niki: naik di atas bottom nav di mobile */
+@media (max-width:767px){
+.wa-fab{display:flex;right:.9rem;bottom:calc(76px + env(safe-area-inset-bottom,0px));padding:.65rem .95rem;font-size:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.wa-fab span{display:inline;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="logo" viewBox="0 0 100 100">
+<path d="M62 7A44 44 0 1 0 90 60" fill="none" stroke="#C8F135" stroke-width="9" stroke-linecap="round"/>
+<g stroke="#C8F135" stroke-width="4" stroke-linecap="round"><path d="M50 18v6M50 76v6M18 50h6M76 50h6M31 25l3 5M69 75l-3-5M25 69l5-3M75 31l-5 3"/></g>
+<path d="M67 14 38 54h15L33 92l40-48H57z" fill="#FF8A00"/>
+</symbol></defs></svg>
+
+<header class="sticky top-0 z-20 border-b border-white/10 backdrop-blur" style="background:rgba(13,13,13,.88);top:env(safe-area-inset-top,0px)">
+<div class="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
+<a href="#top" class="flex items-center gap-2"><svg class="w-9 h-9"><use href="#logo"/></svg><span class="font-display text-3xl tracking-wide">LUDES</span></a>
+<nav class="hidden md:flex gap-7 text-sm muted"><a href="#masalah" class="hover:text-white">Masalah</a><a href="#deals" class="hover:text-white">Coba deal</a><a href="#peta" class="hover:text-white">Peta</a><a href="#fitur" class="hover:text-white">Fitur</a><a href="#hitung" class="hover:text-white">Hitung hematmu</a><a href="#teknologi" class="hover:text-white">Teknologi</a><a href="#cerita" class="hover:text-white">Cerita mitra</a><a href="#cara" class="hover:text-white">Cara kerja</a></nav>
+<div class="flex items-center gap-2"><span id="hclock" class="hidden lg:block font-mono text-xs muted"></span><a href="#gabung" class="btn bg-volt text-night text-sm">Gabung</a><button id="mn" type="button" class="md:hidden btn border border-white/30 text-sm" aria-expanded="false" aria-controls="mnav">Menu</button></div></div>
+<nav id="mnav" hidden class="md:hidden border-t border-white/10 px-5 py-3 grid grid-cols-2 gap-2 text-sm" aria-label="Menu utama"><a href="#deals" class="panel rounded-lg px-4 py-3 mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg><span>Coba deal</span></a><a href="#peta" class="panel rounded-lg px-4 py-3 mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Peta merchant</span></a><a href="#teknologi" class="panel rounded-lg px-4 py-3 mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg><span>Teknologi</span></a><a href="#fitur" class="panel rounded-lg px-4 py-3 mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.6 6.1.5-4.6 4 1.4 6-5.3-3.2-5.3 3.2 1.4-6-4.6-4 6.1-.5z"/></svg><span>Fitur</span></a><a href="#hitung" class="panel rounded-lg px-4 py-3 mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01M16 18h.01"/></svg><span>Hitung hemat</span></a><a href="#cara" class="panel rounded-lg px-4 py-3 mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Cara kerja</span></a></nav></header>
+
+<main id="top">
+<!-- HERO -->
+<section class="max-w-6xl mx-auto px-5 pt-14 pb-20 grid lg:grid-cols-2 gap-12 items-center">
+<div>
+<h1 class="font-display leading-[.88] text-[5.2rem] sm:text-[8rem] lg:text-[9rem]">Sebelum<br>makanannya<br><span class="text-volt">ludes.</span></h1>
+<p class="mt-6 text-lg muted max-w-md">Roti, nasi, dan kopi sisa hari ini dijual diskon 50–70% menjelang tutup. Dikemas sebagai blind box: kamu pilih kategori dan restoran, isinya kejutan. Ambil sendiri di gerai terdekat, tanpa ongkir.</p>
+<div class="mt-8 flex flex-wrap gap-3">
+<a href="#gabung" class="btn bg-rescue text-night">Daftar akses awal</a>
+<a href="#cara" class="btn border border-volt text-volt">Lihat cara kerja</a></div>
+<p class="mt-6 font-mono text-xs muted">Jabodetabek · 18–35 tahun · self-pickup</p>
+</div>
+
+<!-- live demo card -->
+<div class="panel rounded-2xl p-5 max-w-md w-full mx-auto lg:ml-auto" aria-live="polite">
+<div class="flex items-center justify-between">
+<span class="font-mono text-xs muted">Flash sale · 2,1 km</span>
+<span class="font-mono text-sm text-rescue font-bold tick" id="clock">00:00:00</span></div>
+<div class="mt-4 rounded-xl p-5 flex items-center gap-4" style="background:linear-gradient(135deg,#1d2210,#0D0D0D)">
+<svg class="w-20 h-20 shrink-0" viewBox="0 0 100 100"><use href="#logo"/></svg>
+<div><h3 class="font-display text-3xl leading-none">Blind Box Roti &amp; Kue</h3><p class="text-sm muted mt-1">Kafe Senja, Kemang · isi kejutan</p></div></div>
+<div class="mt-4 flex items-end justify-between">
+<div><span class="muted line-through text-sm">Rp40.000</span><div class="font-display text-5xl text-volt leading-none">Rp18.000</div></div>
+<span class="bg-rescue text-night font-mono font-bold text-sm px-2 py-1 rounded">−55%</span></div>
+<div class="mt-4"><div class="flex justify-between font-mono text-xs muted"><span>Sisa box</span><span id="left">6 / 8</span></div>
+<div class="h-2 rounded bg-white/10 mt-1 overflow-hidden"><div id="bar" class="h-full bg-volt transition-all duration-500" style="width:75%"></div></div></div>
+<button id="claim" class="btn bg-volt text-night w-full mt-5">Klaim sekarang</button>
+<p id="saved" class="mt-3 text-sm text-mint font-mono min-h-[1.25rem]"></p>
+</div>
+</section>
+
+<!-- LIVE TICKER -->
+<div class="border-y border-white/10 overflow-hidden py-3 font-mono text-sm" style="background:#111" aria-hidden="true"><div class="marq muted"><span>⚡ Dimas dapat Blind Box Roti & Kue di Depok</span><span>⚡ Sari klaim Blind Box Makanan Berat di Kuningan</span><span>⚡ Bakery Fajar menjual habis 12 roti sebelum tutup</span><span>⚡ Rani menghemat Rp22.000 hari ini</span><span>⚡ Kopi Sore ludes dalam 14 menit</span><span>⚡ Dimas dapat Blind Box Roti & Kue di Depok</span><span>⚡ Sari klaim Blind Box Makanan Berat di Kuningan</span><span>⚡ Bakery Fajar menjual habis 12 roti sebelum tutup</span><span>⚡ Rani menghemat Rp22.000 hari ini</span><span>⚡ Kopi Sore ludes dalam 14 menit</span></div></div>
+
+<!-- DEALS -->
+<section id="deals" class="max-w-6xl mx-auto px-5 py-20">
+<h2 class="font-display text-5xl sm:text-7xl leading-[.95]">Coba sendiri: deal sekitarmu</h2>
+<p class="mt-3 muted max-w-xl">Demo interaktif. Filter, urutkan, lalu klaim untuk membuka lencana Food Rescuer.</p>
+<div class="mt-8 flex flex-wrap items-center gap-2" id="chips" role="group" aria-label="Kategori">
+<button class="chip" data-c="" aria-pressed="true">Semua</button><button class="chip" data-c="Roti &amp; kue" aria-pressed="false">Roti &amp; kue</button><button class="chip" data-c="Makanan berat" aria-pressed="false">Makanan berat</button><button class="chip" data-c="Minuman" aria-pressed="false">Minuman</button>
+<label class="ml-auto text-sm muted flex items-center gap-2">Urutkan<select id="sort" style="width:auto;padding:.4rem .6rem"><option value="k">Terdekat</option><option value="d">Diskon terbesar</option><option value="l">Sisa paling sedikit</option></select></label></div>
+<div id="grid" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-live="polite"></div>
+<div class="panel rounded-xl p-6 mt-8 grid md:grid-cols-[1fr_2fr] gap-6 items-center">
+<div><div class="font-mono text-xs muted">Lencana Food Rescuer</div><div id="badge" class="font-display text-5xl text-volt leading-none mt-1">Belum ada</div><div id="bsub" class="text-sm muted mt-2">Klaim satu deal untuk memulai.</div></div>
+<div><div class="flex justify-between font-mono text-xs muted"><span id="rc">0 porsi terselamatkan</span><span id="nx">Target: 1</span></div><div class="h-3 rounded bg-white/10 mt-2 overflow-hidden"><div id="bb" class="h-full bg-mint transition-all duration-500" style="width:0"></div></div></div></div>
+</section>
+
+<!-- PETA MERCHANT -->
+<section id="peta" class="max-w-6xl mx-auto px-5 pb-20">
+<h2 class="font-display text-5xl sm:text-7xl leading-[.95]">Peta merchant terdekat</h2>
+<p class="mt-3 muted max-w-xl">Angka di pin adalah sisa blind box. Pin abu-abu berarti sudah ludes. Ketuk pin untuk melihat detail.</p>
+<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-sm"><span class="flex items-center gap-2"><i class="w-2.5 h-2.5 rounded-full bg-rescue tick"></i>LIVE</span><span id="lclock" class="text-volt font-bold"></span><span id="lstat" class="muted"></span></div>
+<div class="mt-8 grid lg:grid-cols-[2fr_1fr] gap-5">
+<div class="panel rounded-xl p-3"><svg id="mps" viewBox="0 0 400 300" class="w-full rounded-lg" role="group" aria-label="Peta merchant"></svg>
+<div class="flex flex-wrap gap-4 px-2 pt-3 text-xs font-mono muted"><span><b style="color:#FFB020">●</b> Roti &amp; kue</span><span><b style="color:#FF5A1F">●</b> Makanan berat</span><span><b style="color:#1FD6A0">●</b> Minuman</span><span><b style="color:#C8F135">●</b> Lokasimu (contoh)</span></div>
+<ul id="lvf" class="px-2 pt-3 space-y-1 text-xs font-mono muted" aria-live="polite"></ul></div>
+<div id="mpd" class="panel rounded-xl p-6" aria-live="polite"></div></div>
+</section>
+
+<!-- MASALAH & SOLUSI -->
+<section id="masalah" class="border-y border-white/10" style="background:#111">
+<div class="max-w-6xl mx-auto px-5 py-20">
+<h2 class="font-display text-5xl sm:text-7xl max-w-3xl leading-[.95]">Makanan masih layak dimakan, tapi berakhir di tempat sampah</h2>
+<div class="mt-12 grid md:grid-cols-3 gap-5">
+<div class="panel rounded-xl p-6"><div class="font-display text-6xl text-rescue">23–48 juta ton</div><p class="mt-2 muted">food loss and waste per tahun di Indonesia, 2000–2019 (Bappenas, 2021).</p></div>
+<div class="panel rounded-xl p-6"><div class="font-display text-6xl text-amber">Rp213–551 T</div><p class="mt-2 muted">kerugian ekonomi per tahun, setara 4–5% PDB.</p></div>
+<div class="panel rounded-xl p-6"><div class="font-display text-6xl text-mint">8–10%</div><p class="mt-2 muted">emisi gas rumah kaca global berasal dari limbah makanan (UNEP, 2024).</p></div></div>
+
+<div class="mt-16 grid md:grid-cols-2 gap-10">
+<div><h3 class="font-display text-4xl text-rescue">Yang terjadi sekarang</h3>
+<ul class="mt-4 space-y-3 muted"><li>Kafe dan bakery membuang makanan siap santap saat mendekati jam tutup.</li><li>Mahasiswa dan pekerja muda mencari makan enak yang murah, tapi aplikasi antar-makanan menambah ongkir dan biaya layanan Rp10.000–25.000.</li><li>Promo lewat IG Story hanya sampai ke orang yang kebetulan melihat.</li></ul></div>
+<div><h3 class="font-display text-4xl text-volt">Solusi LUDES</h3>
+<ul class="mt-4 space-y-3"><li>Merchant mengunggah stok sisa dalam beberapa menit. Notifikasi langsung sampai ke pengguna di sekitar gerai.</li><li>Konsumen bayar lewat QRIS atau e-wallet dan ambil sendiri, jadi harganya tetap hemat.</li><li>Setiap transaksi tercatat sebagai porsi makanan yang terselamatkan.</li></ul></div></div>
+</div></section>
+
+<!-- FITUR -->
+<section id="fitur" class="max-w-6xl mx-auto px-5 py-20">
+<h2 class="font-display text-5xl sm:text-7xl leading-[.95]">Semudah scroll TikTok.<br>Tiga langkah, kurang dari dua menit.</h2>
+<div class="mt-12 grid md:grid-cols-6 gap-5">
+<div class="panel rounded-xl p-6 md:col-span-3 fc"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></span><div><h3 class="font-display text-4xl text-volt">Notifikasi flash sale real-time</h3><p class="mt-2 muted">Pemberitahuan dikirim hanya ke pengguna dalam radius terdekat, supaya makanan sampai ke tangan pembeli selagi masih segar.</p></div></div>
+<div class="panel rounded-xl p-6 md:col-span-3 fc"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><h3 class="font-display text-4xl text-volt">Peta merchant terdekat</h3><p class="mt-2 muted">Lihat kafe, bakery, dan warung yang sedang membuka penawaran, urut berdasarkan jarak dari lokasimu.</p></div></div>
+<div class="panel rounded-xl p-6 md:col-span-2 fc"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3 class="font-display text-3xl text-amber">Info aman konsumsi</h3><p class="mt-2 muted">Info kategori dan restoran, serta waktu produksi dan batas konsumsi, tertera di setiap blind box.</p></div></div>
+<div class="panel rounded-xl p-6 md:col-span-2 fc"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><div><h3 class="font-display text-3xl text-rescue">Timer dan sisa porsi</h3><p class="mt-2 muted">Hitung mundur dan bilah stok membuat penawaran jelas kapan berakhir.</p></div></div>
+<div class="panel rounded-xl p-6 md:col-span-2 fc"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><div><h3 class="font-display text-3xl text-mint">Dashboard dampak</h3><p class="mt-2 muted">Lihat berapa porsi yang sudah kamu selamatkan dan kumpulkan lencana Food Rescuer.</p></div></div>
+</div>
+<p class="mt-6 muted text-sm">Tersedia dalam tiga kategori blind box: roti &amp; kue, makanan berat, dan kopi &amp; minuman. Kamu hanya tahu kategori dan nama restorannya, isi pastinya kejutan.</p>
+</section>
+
+<!-- TEKNOLOGI -->
+<section id="teknologi" class="border-y border-white/10" style="background:#111">
+<div class="max-w-6xl mx-auto px-5 py-20">
+<h2 class="font-display text-5xl sm:text-7xl leading-[.95]">Teknologi di balik LUDES</h2>
+<p class="mt-3 muted max-w-xl">Empat inovasi inti. Semua demo di bawah bisa dicoba, dengan data contoh.</p>
+<div class="mt-10 grid lg:grid-cols-2 gap-6">
+
+<div class="panel rounded-xl p-6"><h3 class="font-display text-3xl text-volt">Dynamic Geo-Fenced Flash Sale</h3>
+<p class="muted text-sm mt-1">Notifikasi real-time hanya ke pengguna dalam radius terdekat, supaya makanan tetap segar sampai waktu pengambilan.</p>
+<div class="mt-4 flex flex-wrap items-center gap-5"><svg id="gs" viewBox="0 0 200 200" class="w-full max-w-[220px] rounded-lg" style="background:#0D0D0D;border:1px solid #2a2f1a" role="img" aria-label="Peta radius notifikasi"></svg>
+<div class="flex-1 min-w-[180px]"><label class="block text-sm">Radius: <b id="gv" class="font-mono">2,0 km</b><input id="gr" type="range" min="0.5" max="5" step="0.5" value="2"></label>
+<div class="font-display text-5xl text-volt leading-none mt-3" id="gc"></div><p class="text-sm muted">pengguna menerima notifikasi saat merchant membuka flash sale.</p></div></div></div>
+
+<div class="panel rounded-xl p-6"><h3 class="font-display text-3xl text-rescue">Real-Time Inventory Lock &amp; Countdown Expiry</h3>
+<p class="muted text-sm mt-1">Stok terkunci otomatis begitu pembayaran QRIS atau e-wallet terverifikasi. Penawaran ditutup saat stok habis atau waktu berakhir.</p>
+<div class="mt-4 flex justify-between font-mono text-sm"><span>Sisa box: <b id="ls">5</b> / 5</span><span class="text-rescue">Tutup dalam <b id="lt">25:00</b></span></div>
+<div class="h-2 rounded bg-white/10 mt-2 overflow-hidden"><div id="lb" class="h-full bg-rescue transition-all duration-500" style="width:100%"></div></div>
+<div class="mt-4 flex gap-3 flex-wrap"><button id="lp" class="btn bg-volt text-night text-sm">Bayar QRIS (simulasi)</button><button id="lr" class="btn border border-white/30 text-sm">Ulangi</button></div>
+<p id="lm" class="mt-3 font-mono text-sm min-h-[2.5rem]" role="status"></p></div>
+
+<div class="panel rounded-xl p-6"><h3 class="font-display text-3xl text-mint">Dashboard Dampak Lingkungan Personal</h3>
+<p class="muted text-sm mt-1">Setiap transaksi diubah jadi angka: porsi terselamatkan, estimasi limbah pangan berkurang, dan lencana Food Rescuer. Angka ini tersambung ke deal yang kamu klaim di atas.</p>
+<div class="mt-4 grid grid-cols-3 gap-3 text-center"><div class="rounded-lg p-3" style="background:#0D0D0D"><div class="font-display text-4xl text-mint" id="d1">0</div><div class="text-xs muted">porsi</div></div><div class="rounded-lg p-3" style="background:#0D0D0D"><div class="font-display text-4xl text-mint" id="d2">0</div><div class="text-xs muted">kg limbah dicegah</div></div><div class="rounded-lg p-3" style="background:#0D0D0D"><div class="font-display text-3xl text-mint leading-[2.3rem]" id="d3">Rp0</div><div class="text-xs muted">dihemat</div></div></div>
+<p class="mt-4 text-sm">Lencana: <b class="text-volt" id="d4">Belum ada</b></p><a href="#deals" class="btn border border-mint text-mint text-sm mt-3">Klaim deal untuk menambah</a></div>
+
+<div class="panel rounded-xl p-6"><h3 class="font-display text-3xl text-amber">Merchant Analytics &amp; Surplus Forecasting</h3>
+<p class="muted text-sm mt-1">Pantau penyerapan stok, pendapatan tambahan, dan ulasan, lalu dapat saran jumlah box untuk besok. Klik hari untuk melihat detail.</p>
+<div id="mb" class="mt-4 flex gap-2 items-end"></div>
+<div class="mt-4 grid grid-cols-3 gap-3 text-center"><div><div class="font-display text-3xl text-amber" id="m1"></div><div class="text-xs muted">stok terserap</div></div><div><div class="font-display text-3xl text-amber" id="m2"></div><div class="text-xs muted">pendapatan bersih</div></div><div><div class="font-display text-3xl text-amber">4,8</div><div class="text-xs muted">rating (126 ulasan)</div></div></div>
+<p class="mt-4 text-sm rounded-lg p-3" style="background:#0D0D0D" id="mf"></p></div>
+
+</div></div></section>
+
+<!-- UNTUK SEMUA -->
+<section class="max-w-6xl mx-auto px-5 pb-6">
+<h2 class="font-display text-5xl sm:text-7xl leading-[.95]">LUDES untuk siapa saja</h2>
+<div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+<div class="panel rounded-xl p-6"><h3 class="font-display text-3xl text-volt">Mahasiswa</h3><p class="mt-2 muted text-sm">Makan enak di kisaran Rp15.000–20.000. Ajak teman lewat referral dan dapat voucher Rp5.000.</p></div>
+<div class="panel rounded-xl p-6"><h3 class="font-display text-3xl text-amber">Pekerja kantoran</h3><p class="mt-2 muted text-sm">Makan malam sepulang kerja, ambil di gerai yang searah jalan pulang.</p></div>
+<div class="panel rounded-xl p-6"><h3 class="font-display text-3xl text-rescue">Kafe, bakery, UMKM</h3><p class="mt-2 muted text-sm">Pendapatan baru dari stok yang tadinya dibuang, plus dashboard analitik penyerapan stok.</p></div>
+<div class="panel rounded-xl p-6"><h3 class="font-display text-3xl text-mint">Komunitas &amp; perusahaan</h3><p class="mt-2 muted text-sm">Program CSR donasi pangan dan laporan dampak yang bisa dipublikasikan.</p></div></div>
+</section>
+
+<!-- KALKULATOR -->
+<section id="hitung" class="max-w-6xl mx-auto px-5 py-20">
+<h2 class="font-display text-5xl sm:text-7xl leading-[.95]">Hitung hematmu</h2>
+<div class="mt-10 grid md:grid-cols-2 gap-6">
+<div class="panel rounded-xl p-6"><h3 class="font-display text-4xl text-volt">Kalau kamu pembeli</h3>
+<label class="block mt-5 text-sm">Porsi LUDES per minggu: <b id="cv" class="font-mono">3</b><input id="cr" type="range" min="1" max="14" value="3"></label>
+<div class="mt-4 font-display text-6xl text-volt leading-none" id="cs"></div><p class="muted text-sm mt-2">hemat per bulan dibanding harga normal Rp40.000 per porsi.</p><p class="mt-3 text-mint font-mono text-sm" id="ck"></p></div>
+<div class="panel rounded-xl p-6"><h3 class="font-display text-4xl text-rescue">Kalau kamu merchant</h3>
+<label class="block mt-5 text-sm">Porsi sisa terjual per hari: <b id="mv" class="font-mono">8</b><input id="mr" type="range" min="2" max="30" value="8"></label>
+<div class="mt-4 font-display text-6xl text-rescue leading-none" id="ms"></div><p class="muted text-sm mt-2">tambahan pendapatan bersih per bulan (harga Rp18.000, setelah komisi 15%).</p><p class="mt-3 text-amber font-mono text-sm" id="my"></p></div></div>
+</section>
+
+<!-- TESTIMONI -->
+<section id="cerita" class="border-y border-white/10" style="background:#111">
+<div class="max-w-6xl mx-auto px-5 py-20">
+<h2 class="font-display text-5xl sm:text-7xl leading-[.95]">Cerita dari calon mitra</h2>
+<p class="mt-3 text-sm muted font-mono">Ilustrasi. Akan diganti testimoni asli setelah tahap validasi pasar.</p>
+<div class="mt-10 grid md:grid-cols-3 gap-5">
+<figure class="panel rounded-xl p-6"><blockquote>“Biasanya croissant sore itu masuk tong sampah. Sekarang habis sebelum kami selesai beres-beres.”</blockquote><figcaption class="mt-4 font-mono text-xs text-volt">Pemilik bakery · Kemang</figcaption></figure>
+<figure class="panel rounded-xl p-6"><blockquote>“Rice bowl kafe seharga Rp18.000 itu pas buat uang saku akhir bulan. Tinggal mampir sepulang kuliah.”</blockquote><figcaption class="mt-4 font-mono text-xs text-volt">Mahasiswa · Jakarta Selatan</figcaption></figure>
+<figure class="panel rounded-xl p-6"><blockquote>“Saya senang lihat angka porsi terselamatkan naik tiap minggu. Hemat dan terasa berguna.”</blockquote><figcaption class="mt-4 font-mono text-xs text-volt">Pekerja kantoran · Sudirman</figcaption></figure>
+</div></div></section>
+
+<!-- CARA KERJA & PAKET -->
+<section id="cara" class="max-w-6xl mx-auto px-5 py-20">
+<h2 class="font-display text-5xl sm:text-7xl leading-[.95]">Cara kerja</h2>
+<div class="mt-10 grid md:grid-cols-2 gap-8">
+<div class="panel rounded-xl p-6"><h3 class="font-display text-4xl text-volt">Untuk pembeli</h3>
+<ol class="mt-5 space-y-4 list-decimal list-inside"><li>Buka aplikasi, pilih kategori, lalu pilih blind box dari restoran terdekat.</li><li>Bayar lewat QRIS atau e-wallet, lalu terima kode pickup.</li><li>Datang ke gerai sebelum batas waktu dan tunjukkan kode.</li><li>Lihat porsi terselamatkanmu bertambah.</li></ol></div>
+<div class="panel rounded-xl p-6"><h3 class="font-display text-4xl text-rescue">Untuk merchant</h3>
+<ol class="mt-5 space-y-4 list-decimal list-inside"><li>Daftar dan lolos verifikasi kebersihan gerai.</li><li>Menjelang tutup, unggah kategori blind box, jumlah box, harga, dan jam ambil. Tidak perlu merinci isi.</li><li>Cek kode pembeli, serahkan makanan, tandai selesai. Dana cair H+1 atau mingguan.</li></ol></div></div>
+
+<h3 class="font-display text-5xl mt-20">Paket merchant</h3>
+<div class="mt-6 grid md:grid-cols-3 gap-5">
+<div class="panel rounded-xl p-6"><div class="font-display text-3xl">Reguler</div><div class="font-display text-6xl text-volt mt-2">15%</div><p class="muted text-sm">komisi per transaksi. Daftar gratis, tanpa biaya setup.</p></div>
+<div class="rounded-xl p-6" style="background:#C8F135;color:#0D0D0D"><div class="font-display text-3xl">Premium</div><div class="font-display text-6xl mt-2">Rp100.000</div><p class="text-sm">per bulan, ditambah komisi. Tampil di sorotan utama dan dapat notifikasi prioritas.</p></div>
+<div class="panel rounded-xl p-6"><div class="font-display text-3xl">Mitra CSR</div><div class="font-display text-6xl text-mint mt-2">Kolaborasi</div><p class="muted text-sm">Program donasi pangan dan iklan digital untuk perusahaan.</p></div></div>
+<p class="mt-5 muted">Satu merchant dengan 8 porsi terjual per hari pada harga rata-rata Rp18.000 membawa pulang sekitar Rp3,67 juta per bulan setelah komisi.</p>
+</section>
+</main>
+
+<!-- PENDIRI -->
+<section class="max-w-6xl mx-auto px-5 pb-20">
+<h2 class="font-display text-5xl sm:text-7xl leading-[.95]">Para pendiri</h2>
+<div class="mt-10 grid md:grid-cols-3 gap-5">
+<div class="panel rounded-xl p-6"><div class="w-16 h-16 rounded-full flex items-center justify-center font-display text-3xl text-night" style="background:#FF5A1F" aria-hidden="true">N</div><h3 class="font-display text-4xl mt-4 leading-none">Kak Niki</h3><div class="mt-2 font-medium">CMO &amp; Keuangan</div><p class="muted text-sm mt-2">Memimpin pemasaran digital dan komunitas pengguna, serta mengelola anggaran, arus kas, dan laporan keuangan.</p><a class="btn wa text-sm mt-4" href="https://wa.me/6289521536950?text=Halo%20Kak%20Niki%2C%20saya%20mau%20tanya%20soal%20LUDES." target="_blank" rel="noopener">Chat Kak Niki</a></div>
+<div class="panel rounded-xl p-6"><div class="w-16 h-16 rounded-full flex items-center justify-center font-display text-3xl text-night" style="background:#1FD6A0" aria-hidden="true">M</div><h3 class="font-display text-4xl mt-4 leading-none">Kak Maul</h3><div class="mt-2 font-medium">CTO &amp; COO</div><p class="muted text-sm mt-2">Mengembangkan aplikasi dan UI/UX, menjaga sistem cloud dan pembayaran, menyusun SOP operasional, dan melayani pelanggan.</p></div>
+<div class="panel rounded-xl p-6"><div class="w-16 h-16 rounded-full flex items-center justify-center font-display text-3xl text-night" style="background:#C8F135" aria-hidden="true">A</div><h3 class="font-display text-4xl mt-4 leading-none">Kak Asadel</h3><div class="mt-2 font-medium">CEO &amp; Kemitraan</div><p class="muted text-sm mt-2">Memegang arah strategis perusahaan serta menjalin kerja sama dengan merchant kuliner dan mitra CSR.</p></div></div>
+</section>
+
+<!-- FAQ -->
+<section class="max-w-3xl mx-auto px-5 pb-20">
+<h2 class="font-display text-5xl sm:text-6xl">Pertanyaan umum</h2>
+<div class="mt-8 space-y-3">
+<details class="panel rounded-xl p-5"><summary class="cursor-pointer font-medium">Apa itu blind box LUDES?</summary><p class="mt-3 muted">Satu box berisi makanan atau minuman sisa hari ini dari restoran pilihanmu. Kamu memilih kategori (roti &amp; kue, makanan berat, atau minuman) dan restoran, sedangkan isinya kejutan yang ditentukan restoran. Isinya langsung terbuka begitu pembayaran QRIS berhasil.</p></details>
+<details class="panel rounded-xl p-5"><summary class="cursor-pointer font-medium">Apakah makanannya aman?</summary><p class="mt-3 muted">Hanya produksi hari yang sama. Setiap blind box mencantumkan waktu produksi dan batas konsumsi, dan merchant melewati verifikasi kebersihan.</p></details>
+<details class="panel rounded-xl p-5"><summary class="cursor-pointer font-medium">Ada ongkir?</summary><p class="mt-3 muted">Tidak. Kamu mengambil sendiri di gerai, jadi harga tetap hemat.</p></details>
+<details class="panel rounded-xl p-5"><summary class="cursor-pointer font-medium">Bagaimana kalau pesanan tidak diambil?</summary><p class="mt-3 muted">Pesanan yang lewat batas jam pengambilan hangus, dan merchant tetap menerima pembayarannya.</p></details>
+<details class="panel rounded-xl p-5"><summary class="cursor-pointer font-medium">Berapa biaya untuk merchant?</summary><p class="mt-3 muted">Daftar gratis. Komisi 15% per transaksi, lebih rendah dari potongan aplikasi antar-makanan reguler (20–30%). Paket Premium opsional Rp100.000 per bulan.</p></details>
+<details class="panel rounded-xl p-5"><summary class="cursor-pointer font-medium">Di mana LUDES tersedia?</summary><p class="mt-3 muted">Tahap awal di Jabodetabek, dimulai dari area kampus, perkantoran, dan kawasan kuliner.</p></details></div>
+<div class="mt-8 panel rounded-xl p-5 flex flex-wrap items-center justify-between gap-4"><span>Masih ada pertanyaan? Tanya langsung ke Kak Niki.</span><a class="btn wa text-sm" href="https://wa.me/6289521536950?text=Halo%20Kak%20Niki%2C%20saya%20punya%20pertanyaan%20soal%20LUDES." target="_blank" rel="noopener">Tanya lewat WhatsApp</a></div>
+</section>
+
+<!-- FOOTER / CTA -->
+<footer id="gabung" class="border-t border-volt/40" style="background:#111">
+<div class="max-w-6xl mx-auto px-5 py-20 grid lg:grid-cols-2 gap-12">
+<div>
+<h2 class="font-display text-6xl sm:text-8xl leading-[.9]">Jadi yang pertama <span class="text-volt">menyelamatkan.</span></h2>
+<p class="mt-5 muted max-w-md">Daftar akses awal. Isi form, lalu pesanmu terkirim ke WhatsApp Kak Niki dan kami hubungi saat LUDES dibuka di areamu.</p>
+<a class="btn wa mt-6" href="https://wa.me/6289521536950?text=Halo%20Kak%20Niki%2C%20saya%20mau%20tanya%20soal%20LUDES." target="_blank" rel="noopener">Chat Kak Niki langsung</a>
+<p class="mt-2 font-mono text-xs muted">0895-2153-6950</p>
+<p class="mt-10 text-sm muted">LUDES (Let’s Use Delicious Excess Stock)</p></div>
+<div>
+<div id="wz" class="panel rounded-2xl p-6 relative overflow-hidden">
+<div id="mc" class="mc mb-6" aria-label="Pratinjau kartu anggota"><div class="flex items-center justify-between"><svg class="w-9 h-9" style="filter:drop-shadow(0 0 0 #0D0D0D)"><use href="#logo"/></svg><span class="font-mono text-[11px] font-bold">KARTU AKSES AWAL</span></div><div id="mcn" class="mt-5 font-display text-4xl leading-none break-words">Namamu di sini</div><div id="mcr" class="font-mono text-xs mt-1">Pilih peranmu</div><div class="flex justify-between mt-5 font-mono text-[11px] font-bold"><span id="mcc">LDS-EARLY-0000</span><span id="mca">Early Rescuer</span></div></div>
+<div class="mb-6"><div class="flex gap-2" aria-hidden="true"><i class="pg on"></i><i class="pg"></i><i class="pg"></i></div><div class="flex justify-between font-mono text-[11px] muted mt-2"><span>Peran</span><span>Data</span><span>Kartu jadi</span></div></div>
+<section class="wz-pane on" data-s="0">
+<h3 class="font-display text-4xl">Kamu mau gabung sebagai?</h3>
+<div class="grid gap-3 mt-5">
+<button type="button" class="role" data-r="Pembeli" aria-pressed="false"><div class="font-display text-3xl text-volt">Pembeli</div><div class="text-sm muted">Blind box hemat 50–70%, tanpa ongkir.</div></button>
+<button type="button" class="role" data-r="Merchant" aria-pressed="false"><div class="font-display text-3xl text-rescue">Merchant</div><div class="text-sm muted">Ubah stok sisa jadi pendapatan baru.</div></button></div>
+<ul class="mt-5 grid gap-2 text-sm"><li class="flex gap-2"><b class="text-volt">+</b>Akses duluan di areamu</li><li class="flex gap-2"><b class="text-volt">+</b>Voucher Rp5.000 lewat referral teman</li><li class="flex gap-2"><b class="text-volt">+</b>Lencana Early Rescuer di dashboard dampak</li></ul></section>
+
+<section class="wz-pane" data-s="1">
+<h3 id="wt" class="font-display text-4xl">Ceritakan sedikit tentang kamu</h3>
+<div class="space-y-4 mt-5">
+<label class="block text-sm">Nama<input id="wn" autocomplete="name" class="mt-1"></label>
+<label class="block text-sm">Nomor WhatsApp<input id="ww" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" class="mt-1"></label>
+<div id="wb">
+<div class="text-sm mb-2">Area kamu</div><div class="flex flex-wrap gap-2" id="g-area"><button type="button" class="chip" aria-pressed="false">Kampus</button><button type="button" class="chip" aria-pressed="false">Perkantoran</button><button type="button" class="chip" aria-pressed="false">Kemang &amp; sekitar</button><button type="button" class="chip" aria-pressed="false">Lainnya</button></div>
+<div class="text-sm mt-4 mb-2">Blind box favorit (boleh lebih dari satu)</div><div class="flex flex-wrap gap-2" id="g-cat" data-m="1"><button type="button" class="chip" aria-pressed="false">Roti &amp; kue</button><button type="button" class="chip" aria-pressed="false">Makanan berat</button><button type="button" class="chip" aria-pressed="false">Minuman</button></div></div>
+<div id="wm" hidden class="space-y-4">
+<label class="block text-sm">Nama usaha<input id="wu" class="mt-1"></label>
+<div><div class="text-sm mb-2">Jenis usaha</div><div class="flex flex-wrap gap-2" id="g-jenis"><button type="button" class="chip" aria-pressed="false">Kafe</button><button type="button" class="chip" aria-pressed="false">Bakery</button><button type="button" class="chip" aria-pressed="false">Restoran</button><button type="button" class="chip" aria-pressed="false">UMKM kuliner</button></div></div>
+<label class="block text-sm">Perkiraan box sisa per hari: <b id="wkv" class="font-mono">8</b><input id="wk" type="range" min="2" max="30" value="8"></label></div>
+<p id="we" class="text-sm min-h-[1.25rem]" style="color:#FF5A1F" role="alert"></p>
+<div class="flex gap-3"><button type="button" id="wback" class="btn border border-white/30 text-sm">Kembali</button><button type="button" id="wnext" class="btn bg-volt text-night text-sm flex-1">Lanjut</button></div></div></section>
+
+<section class="wz-pane text-center" data-s="2">
+<div id="wc" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+<svg viewBox="0 0 100 100" class="w-28 h-28 mx-auto" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="42" fill="none" stroke="#C8F135" stroke-width="7" stroke-linecap="round" transform="rotate(-90 50 50)"/><path class="bolt" d="M56 20 36 54h14l-6 26 22-38H52z" fill="#FF8A00"/></svg>
+<h3 class="font-display text-5xl mt-2">Hampir ludes!</h3><p id="wsum" class="muted mt-2"></p>
+<a id="wsend" class="btn wa pulse mt-5 w-full" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp Kak Niki</a>
+<div class="mt-4 rounded-xl p-4 text-left" style="background:#0D0D0D;border:1px dashed #3b4223"><div class="text-xs muted">Kode referral kamu</div><div class="flex items-center justify-between gap-3 mt-1"><b id="wref" class="font-mono text-lg text-volt"></b><button type="button" id="wcopy" class="btn border border-volt text-volt text-xs">Salin</button></div><a id="wshare" class="text-sm underline text-mint mt-2 inline-block" href="#" target="_blank" rel="noopener">Ajak teman lewat WhatsApp</a></div>
+<button type="button" id="wreset" class="mt-4 text-sm muted underline">Daftar untuk orang lain</button></section>
+</div></div>
+</div>
+<div class="border-t border-white/10 py-5 text-center font-mono text-xs muted">© 2026 LUDES. Sebelum makanannya ludes.</div>
+</footer>
+
+<nav id="bn" class="md:hidden fixed left-0 right-0 bottom-0 z-30 grid grid-cols-5 border-t border-white/10" style="background:rgba(13,13,13,.95);backdrop-filter:blur(10px);padding-bottom:env(safe-area-inset-bottom,0px)" aria-label="Navigasi bawah">
+<a href="#top" data-t="top" class="bn on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Beranda</span></a>
+<a href="#deals" data-t="deals" class="bn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg><span>Deal</span></a>
+<a href="#gabung" data-t="gabung" class="bn cta"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span>Daftar</span></a>
+<a href="#peta" data-t="peta" class="bn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Peta</span></a>
+<a href="https://wa.me/6289521536950?text=Halo%20Kak%20Niki%2C%20saya%20mau%20tanya%20soal%20LUDES." target="_blank" rel="noopener" class="bn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/></svg><span>Chat</span></a>
+</nav>
+
+<div id="md" hidden class="fixed inset-0 z-40 flex items-center justify-center p-4" style="background:rgba(0,0,0,.78)" role="dialog" aria-modal="true" aria-labelledby="mdt">
+<div class="panel rounded-2xl p-6 w-full max-w-sm relative" style="max-height:90vh;overflow:auto">
+<button id="mdx" class="absolute top-3 right-4 text-3xl muted" aria-label="Tutup">&times;</button>
+<div id="mdp"><h3 id="mdt" class="font-display text-4xl">Bayar dengan QRIS</h3><p id="mdi" class="muted text-sm"></p>
+<svg id="qr" viewBox="0 0 21 21" class="w-48 h-48 mx-auto mt-4 rounded bg-white p-2" shape-rendering="crispEdges" aria-label="Kode QRIS contoh"></svg>
+<div id="mda" class="text-center font-display text-5xl text-volt mt-3"></div>
+<button id="mdb" class="btn bg-volt text-night w-full mt-4">Saya sudah bayar (simulasi)</button>
+<p class="text-xs muted mt-2 text-center">Isi blind box terbuka begitu pembayaran terverifikasi.</p></div>
+<div id="mdr" hidden class="text-center"><div class="font-mono text-xs text-mint">Pembayaran terverifikasi</div>
+<div id="mdq" class="font-display text-8xl text-volt leading-none mt-3">?</div>
+<h3 id="mdh" class="font-display text-3xl mt-2">Membuka box…</h3>
+<ul id="mdl" class="mt-4 space-y-2 text-left"></ul>
+<p id="mdk" class="mt-4 text-sm muted"></p>
+<button id="mdd" class="btn bg-volt text-night w-full mt-4">Selesai</button></div>
+</div></div>
+
+<a class="wa wa-fab" id="fab" href="https://wa.me/6289521536950?text=Halo%20Kak%20Niki%2C%20saya%20mau%20tanya%20soal%20LUDES." target="_blank" rel="noopener" aria-label="Chat Kak Niki lewat WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.9 2.100c.1.200.1.400 0 .6l-.4.600-.4.500c-.1.200-.3.400-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.7-.1l1-1.200c.2-.3.400-.2.700-.1l2 1c.3.100.5.200.6.300.1.200.1.800-.1 1.400z"/></svg><span>Chat Kak Niki</span></a>
+
+<script>
+const WA='6289521536950';
+const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+// countdown (demo): cycles from 90 minutes
+let end=Date.now()+90*60*1000;
+const clock=document.getElementById('clock');
+const pad=n=>String(n).padStart(2,'0');
+function tick(){let s=Math.max(0,Math.floor((end-Date.now())/1000));
+if(s===0)end=Date.now()+90*60*1000;
+clock.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)}
+tick();setInterval(tick,1000);
+
+// claim demo
+let left=6,saved=0;
+const L=document.getElementById('left'),B=document.getElementById('bar'),S=document.getElementById('saved'),C=document.getElementById('claim');
+C.addEventListener('click',()=>{
+ if(left>0){left--;saved++;}
+ L.textContent=left+' / 8';B.style.width=(left/8*100)+'%';
+ if(left===0){C.textContent='Ludes. Sampai besok!';C.disabled=true;C.style.opacity='.6'}
+ S.textContent='Kamu menyelamatkan '+saved+' porsi, ±'+(saved*0.4).toFixed(1).replace('.',',')+' kg makanan.';
+});
+
+// deals
+const D=[{n:'Bundle roti & pastry',m:'Kafe Senja',c:'Roti & kue',p:18000,o:40000,l:6,k:2.1},{n:'Rice bowl ayam teriyaki',m:'Warung Kampus',c:'Makanan berat',p:15000,o:36000,l:4,k:0.8},{n:'Kopi susu + croissant',m:'Roast & Co',c:'Minuman',p:20000,o:48000,l:3,k:1.4},{n:'Donat box isi 6',m:'Donut Hole',c:'Roti & kue',p:17000,o:42000,l:5,k:3.0},{n:'Pasta carbonara',m:'Trattoria Kecil',c:'Makanan berat',p:22000,o:60000,l:2,k:2.6},{n:'Es teh racik 2 gelas',m:'Teh Tarik Rakyat',c:'Minuman',p:12000,o:28000,l:8,k:0.5}];
+const idr=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+let cat='',rescued=0;
+const T=[[1,'Rescuer Pemula'],[5,'Penjaga Piring'],[10,'Pahlawan Ludes'],[20,'Legenda Zero Waste']];
+function badge(){let cur=null,nx=null;for(const t of T){if(rescued>=t[0])cur=t;else{nx=t;break}}
+ document.getElementById('badge').textContent=cur?cur[1]:'Belum ada';
+ document.getElementById('bsub').textContent=cur?'Kamu sudah menyelamatkan ±'+(rescued*0.4).toFixed(1).replace('.',',')+' kg makanan.':'Klaim satu deal untuk memulai.';
+ document.getElementById('rc').textContent=rescued+' porsi terselamatkan';
+ document.getElementById('nx').textContent=nx?'Berikutnya: '+nx[1]+' ('+nx[0]+')':'Level tertinggi!';
+ document.getElementById('bb').style.width=(nx?Math.min(100,rescued/nx[0]*100):100)+'%'}
+function draw(){const s=document.getElementById('sort').value;
+ const k={k:(a,b)=>a.k-b.k,d:(a,b)=>(1-b.p/b.o)-(1-a.p/a.o),l:(a,b)=>a.l-b.l}[s];
+ document.getElementById('grid').innerHTML=D.map((x,i)=>({...x,i})).filter(x=>!cat||x.c===cat).sort(k).map(x=>
+ `<div class="panel rounded-xl p-5 flex flex-col"><div class="flex justify-between font-mono text-xs muted"><span>${x.c}</span><span>${x.k.toFixed(1).replace('.',',')} km</span></div>
+ <h3 class="font-display text-3xl mt-2 leading-none">Blind Box ${x.c}</h3><p class="muted text-sm">${x.m}</p><p class="text-xs muted mt-2">Isi terbuka setelah kamu bayar QRIS.</p>
+ <div class="mt-4 flex items-end justify-between"><div><span class="line-through muted text-sm">${idr(x.o)}</span><div class="font-display text-4xl text-volt leading-none">${idr(x.p)}</div></div><span class="bg-rescue text-night font-mono font-bold text-xs px-2 py-1 rounded">−${Math.round((1-x.p/x.o)*100)}%</span></div>
+ <button data-i="${x.i}" class="btn mt-4 text-sm ${x.l?'bg-volt text-night':'bg-white/10 muted'}" ${x.l?'':'disabled'}>${x.l?'Klaim · sisa '+x.l:'Ludes!'}</button></div>`).join('')}
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+document.getElementById('sort').addEventListener('change',draw);
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=D[+b.dataset.i];if(x.l>0)openPay(+b.dataset.i)});
+draw();badge();
+
+// calculators
+function calc(){const c=+document.getElementById('cr').value,m=+document.getElementById('mr').value;
+ document.getElementById('cv').textContent=c;document.getElementById('mv').textContent=m;
+ document.getElementById('cs').textContent=idr(c*4*(40000-18000));
+ document.getElementById('ck').textContent='≈ '+(c*4*0.4).toFixed(1).replace('.',',')+' kg makanan terselamatkan per bulan';
+ document.getElementById('ms').textContent=idr(m*30*18000*0.85);
+ document.getElementById('my').textContent='≈ '+idr(m*360*18000*0.85)+' per tahun dari stok yang tadinya dibuang'}
+['cr','mr'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+
+// blind box: pay (QRIS) then reveal
+const $=id=>document.getElementById(id);
+const BOXES={'Roti & kue':[['Croissant almond','Roti sobek cokelat keju','Donat gula halus'],['Danish apel','Roti pisang cokelat','Bolu gulung mini']],'Makanan berat':[['Nasi ayam teriyaki','Telur dadar gulung','Sayur tumis'],['Pasta carbonara','Garlic bread','Salad kecil']],'Minuman':[['Kopi susu gula aren','Cookies cokelat'],['Es teh lemon','Roti panggang mentega']]};
+let pend=null;
+function qr(){let h='';for(let y=0;y<21;y++)for(let x=0;x<21;x++){let f=null;
+ if(x<7&&y<7)f=[x,y];else if(x>13&&y<7)f=[x-14,y];else if(x<7&&y>13)f=[x,y-14];
+ let on;if(f){const[a,b]=f;on=a===0||a===6||b===0||b===6||(a>=2&&a<=4&&b>=2&&b<=4)}else if(x<8&&y<8||x>12&&y<8||x<8&&y>12)on=false;else on=Math.random()>.5;
+ if(on)h+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="#0D0D0D"/>'}$('qr').innerHTML=h}
+function openPay(i){const x=D[i];pend=i;$('mdp').hidden=false;$('mdr').hidden=true;
+ $('mdi').textContent='Blind Box '+x.c+' · '+x.m;$('mda').textContent=idr(x.p);qr();
+ const b=$('mdb');b.disabled=false;b.textContent='Saya sudah bayar (simulasi)';$('md').hidden=false;b.focus()}
+function reveal(cat,resto){const code='LDS-'+Math.floor(1000+Math.random()*9000),set=BOXES[cat][Math.floor(Math.random()*BOXES[cat].length)];
+ $('mdp').hidden=true;$('mdr').hidden=false;$('md').hidden=false;
+ const q=$('mdq');q.textContent='?';q.classList.remove('shk');void q.offsetWidth;q.classList.add('shk');
+ $('mdh').textContent='Membuka box…';$('mdl').innerHTML='';$('mdk').textContent='';
+ setTimeout(()=>{q.textContent='⚡';$('mdh').textContent='Isi blind box kamu';
+  $('mdl').innerHTML=set.map((t,i)=>'<li class="rv rounded-lg px-4 py-3" style="background:#0D0D0D;animation-delay:'+i*.25+'s">'+t+'</li>').join('');
+  $('mdk').textContent=resto+' · Kode pickup '+code+' · ambil sebelum 21.30'},900);
+ return code}
+$('mdb').addEventListener('click',()=>{if(pend===null)return;const b=$('mdb');b.disabled=true;b.textContent='Memverifikasi pembayaran…';
+ setTimeout(()=>{const x=D[pend];if(x.l>0){x.l--;rescued++;badge();dash();draw();mapDraw()}reveal(x.c,x.m);pend=null},1200)});
+const closeMd=()=>{$('md').hidden=true;pend=null};
+$('mdx').addEventListener('click',closeMd);$('mdd').addEventListener('click',closeMd);
+$('md').addEventListener('click',e=>{if(e.target===$('md'))closeMd()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('md').hidden)closeMd()});
+
+// merchant map
+const MP=[{x:255,y:95,a:'Kemang'},{x:150,y:170,a:'Area kampus'},{x:300,y:185,a:'Sudirman'},{x:90,y:95,a:'Depok'},{x:215,y:230,a:'Kuningan'},{x:170,y:125,a:'Area kampus'}];
+const CC={'Roti & kue':'#FFB020','Makanan berat':'#FF5A1F','Minuman':'#1FD6A0'};let ms=0,pl=-1;const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mapDraw(){
+ let h='<rect width="400" height="300" fill="#0f130a"/><path d="M0 60C100 40 160 110 400 70M0 200C120 190 240 260 400 220M110 0C130 100 90 200 140 300M300 0C280 90 330 190 290 300" stroke="#1d2312" stroke-width="7" fill="none"/><path d="M0 150C90 130 150 190 230 160S360 120 400 140" stroke="#12343a" stroke-width="11" fill="none"/><rect x="30" y="215" width="60" height="45" rx="10" fill="#142010"/><rect x="320" y="30" width="55" height="40" rx="10" fill="#142010"/><circle cx="190" cy="145" r="5" fill="#C8F135"/><circle cx="190" cy="145" r="13" fill="none" stroke="#C8F135" stroke-opacity=".5"/>';
+ D.forEach((x,i)=>{const m=MP[i],col=x.l>0?CC[x.c]:'#555';
+  h+='<g class="pin" data-m="'+i+'" tabindex="0" role="button" aria-label="'+x.m+', '+x.c+', sisa '+x.l+' box"><circle cx="'+m.x+'" cy="'+m.y+'" r="20" fill="transparent"/><circle cx="'+m.x+'" cy="'+m.y+'" r="'+(i===ms?13:10)+'" fill="'+col+'" stroke="'+(i===ms?'#fff':'none')+'" stroke-width="2"/><text x="'+m.x+'" y="'+(m.y+3.5)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#0D0D0D" font-family="monospace">'+x.l+'</text>'+(pl===i&&!RM?'<circle cx="'+MP[i].x+'" cy="'+MP[i].y+'" r="10" fill="none" stroke="'+col+'" stroke-width="2"><animate attributeName="r" from="10" to="26" dur="1.2s" repeatCount="3"/><animate attributeName="opacity" from="1" to="0" dur="1.2s" repeatCount="3"/></circle>':'')+'</g>'});
+ $('mps').innerHTML=h;
+ const x=D[ms],m=MP[ms];
+ $('mpd').innerHTML='<div class="font-mono text-xs muted">'+x.c+' · '+m.a+'</div><h3 class="font-display text-4xl leading-none mt-1">'+x.m+'</h3><p class="muted text-sm mt-1">'+x.k.toFixed(1).replace('.',',')+' km dari kamu · sisa '+x.l+' box</p><div class="font-display text-5xl text-volt mt-3 leading-none">'+idr(x.p)+' <span class="line-through muted text-lg">'+idr(x.o)+'</span></div><p class="font-mono text-xs mt-2 text-rescue" id="mcd"></p><p class="text-xs muted mt-2">Isi blind box terbuka setelah bayar QRIS.</p><button id="mapbuy" class="btn bg-volt text-night text-sm mt-4 w-full" '+(x.l?'':'disabled style="opacity:.5"')+'>'+(x.l?'Ambil blind box':'Ludes!')+'</button>'}
+const pick=e=>{const g=e.target.closest('.pin');if(g){ms=+g.dataset.m;mapDraw()}};
+$('mps').addEventListener('click',pick);
+$('mps').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e);const g=document.querySelector('.pin[data-m="'+ms+'"]');g&&g.focus()}});
+$('mpd').addEventListener('click',e=>{if(e.target.id==='mapbuy'&&D[ms].l>0)openPay(ms)});
+mapDraw();
+
+// live clock + live map
+const FMT=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const CL=[[21,30],[22,0],[21,0],[20,30],[22,0],[21,30]];
+function jkt(){const p={};FMT.formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return p}
+function liveTick(){const p=jkt(),h=+p.hour,m=+p.minute,s=+p.second,t=h*3600+m*60+s,hm=pad(h)+':'+pad(m)+':'+pad(s);
+ $('lclock').textContent=p.weekday+', '+p.day+' '+p.month+' '+p.year+' · '+hm+' WIB';$('hclock').textContent=hm+' WIB';
+ $('lstat').textContent=t>=15*3600&&t<22*3600?'Jam puncak flash sale sedang berlangsung (15.00–22.00)':(t<15*3600?'Flash sale mulai pukul 15.00 WIB':'Flash sale hari ini sudah berakhir, lanjut besok');
+ const c=$('mcd');if(c){const k=CL[ms],lab=pad(k[0])+'.'+pad(k[1]),rem=k[0]*3600+k[1]*60-t;
+  c.textContent=rem>0&&t>=15*3600?'Tutup dalam '+pad(Math.floor(rem/3600))+':'+pad(Math.floor(rem%3600/60))+':'+pad(rem%60)+' (pukul '+lab+' WIB)':'Jam tutup '+lab+' WIB'}}
+const _m=mapDraw;mapDraw=()=>{_m();liveTick()};
+const lvl=[];
+function feed(t){const p=jkt();lvl.unshift(p.hour+':'+p.minute+' · '+t);lvl.length=Math.min(lvl.length,3);$('lvf').innerHTML=lvl.map(x=>'<li>'+x+'</li>').join('')}
+function sim(){const open=D.map((x,i)=>i).filter(i=>D[i].l>0);let i;
+ if(open.length<3||Math.random()<.25){i=Math.floor(Math.random()*D.length);const n=2+Math.floor(Math.random()*3);D[i].l+=n;feed(D[i].m+' membuka '+n+' blind box baru')}
+ else{i=open[Math.floor(Math.random()*open.length)];D[i].l--;feed('Seseorang mengambil Blind Box '+D[i].c+' di '+D[i].m)}
+ pl=i;draw();mapDraw();setTimeout(()=>{if(pl===i){pl=-1;mapDraw()}},3800)}
+setInterval(sim,6000);setInterval(liveTick,1000);liveTick();feed('Peta tersambung. Menunggu pembaruan stok…');
+
+// geo-fence
+const U=[[60,70],[130,60],[150,120],[100,160],[40,130],[170,40],[20,90],[85,30],[120,110],[70,115],[175,160],[30,30],[105,185],[160,85]];
+function geo(){const km=+document.getElementById('gr').value;let n=0,h='<circle cx="100" cy="100" r="'+km*18+'" fill="rgba(200,241,53,.12)" stroke="#C8F135" stroke-dasharray="4 3"/>';
+ U.forEach(u=>{const on=Math.hypot(u[0]-100,u[1]-100)/18<=km;if(on)n++;h+='<circle cx="'+u[0]+'" cy="'+u[1]+'" r="4" fill="'+(on?'#C8F135':'#555')+'"/>'});
+ h+='<circle cx="100" cy="100" r="7" fill="#FF5A1F"/>';document.getElementById('gs').innerHTML=h;
+ document.getElementById('gv').textContent=km.toFixed(1).replace('.',',')+' km';document.getElementById('gc').textContent=n+' dari '+U.length}
+document.getElementById('gr').addEventListener('input',geo);geo();
+
+// inventory lock
+let st=5,lsec=25*60;
+function lk(){const open=st>0&&lsec>0,p=document.getElementById('lp');
+ document.getElementById('ls').textContent=st;document.getElementById('lb').style.width=(st/5*100)+'%';
+ document.getElementById('lt').textContent=pad(Math.floor(lsec/60))+':'+pad(lsec%60);
+ p.disabled=!open;p.style.opacity=open?1:.5;
+ if(!open){const m=document.getElementById('lm');m.style.color='#FFB020';m.textContent=st===0?'Stok habis. Penawaran ditutup otomatis.':'Waktu habis. Penawaran ditutup otomatis.'}}
+document.getElementById('lp').addEventListener('click',()=>{if(st>0&&lsec>0){st--;const m=document.getElementById('lm');m.style.color='#1FD6A0';m.textContent='Pembayaran terverifikasi. 1 box terkunci untukmu. Kode pickup: '+reveal('Roti & kue','Kafe Senja');lk()}});
+document.getElementById('lr').addEventListener('click',()=>{st=5;lsec=25*60;document.getElementById('lm').textContent='';lk()});
+setInterval(()=>{if(lsec>0&&st>0){lsec--;lk()}},1000);lk();
+
+// personal dashboard
+function dash(){document.getElementById('d1').textContent=rescued;document.getElementById('d2').textContent=(rescued*0.4).toFixed(1).replace('.',',');
+ document.getElementById('d3').textContent=idr(rescued*22000);document.getElementById('d4').textContent=document.getElementById('badge').textContent}
+dash();
+
+// merchant analytics
+const W=[['Sen',6],['Sel',7],['Rab',8],['Kam',7],['Jum',9],['Sab',10],['Min',10]],BOX=10;let sd=5;
+function mer(){document.getElementById('mb').innerHTML=W.map((w,i)=>'<button data-d="'+i+'" class="flex-1 flex flex-col items-center justify-end gap-1 text-xs font-mono" aria-label="'+w[0]+': '+w[1]+' dari '+BOX+' box"><div class="w-full rounded-t" style="height:'+w[1]/BOX*90+'px;background:'+(i===sd?'#FFB020':'#3a3a30')+'"></div><span class="'+(i===sd?'text-amber':'muted')+'">'+w[0]+'</span></button>').join('');
+ const v=W[sd][1],avg=(W[Math.max(0,sd-2)][1]+W[Math.max(0,sd-1)][1]+v)/3;
+ document.getElementById('m1').textContent=Math.round(v/BOX*100)+'%';document.getElementById('m2').textContent=idr(v*18000*.85);
+ document.getElementById('mf').textContent='Prediksi: rata-rata 3 hari terakhir '+avg.toFixed(1).replace('.',',')+' box. Saran produksi hari berikutnya: siapkan '+Math.min(BOX+2,Math.round(avg*1.1))+' box.'}
+document.getElementById('mb').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b){sd=+b.dataset.d;mer()}});mer();
+
+// bottom nav (mobile)
+const bnL=[...document.querySelectorAll('#bn a[data-t]')],bnT=['deals','peta','gabung'];
+function bnAct(){let a='top';bnT.forEach(id=>{const e=$(id);if(e&&e.getBoundingClientRect().top<innerHeight*.45)a=id});bnL.forEach(l=>l.classList.toggle('on',l.dataset.t===a))}
+addEventListener('scroll',bnAct,{passive:true});bnAct();
+
+// mobile menu
+$('mn').addEventListener('click',()=>{const m=$('mnav'),o=m.hidden;m.hidden=!o;$('mn').setAttribute('aria-expanded',String(o))});
+$('mnav').addEventListener('click',e=>{if(e.target.closest('a')){$('mnav').hidden=true;$('mn').setAttribute('aria-expanded','false')}});
+
+// registration wizard
+const wz=$('wz'),panes=[...wz.querySelectorAll('.wz-pane')],pgs=[...wz.querySelectorAll('.pg')];
+let cur=0,role='';
+const CODE='LDS-EARLY-'+Math.floor(1000+Math.random()*9000);$('mcc').textContent=CODE;
+$('wn').addEventListener('input',()=>{$('mcn').textContent=$('wn').value.trim()||'Namamu di sini'});
+const mc=$('mc');
+mc.addEventListener('pointermove',e=>{if(RM)return;const r=mc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;mc.style.transform='perspective(700px) rotateY('+x*12+'deg) rotateX('+(-y*12)+'deg)'});
+mc.addEventListener('pointerleave',()=>{mc.style.transform=''});
+$('wcopy').addEventListener('click',()=>{const b=$('wcopy'),ok=()=>{b.textContent='Tersalin';setTimeout(()=>{b.textContent='Salin'},1800)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(CODE).then(ok,()=>{b.textContent='Salin manual'});else b.textContent='Salin manual'});
+function go(i,back){cur=i;panes.forEach((p,k)=>{p.classList.toggle('on',k===i);p.classList.toggle('back',!!back)});pgs.forEach((g,k)=>g.classList.toggle('on',k<=i))}
+function picked(id){return [...$(id).querySelectorAll('.chip[aria-pressed=true]')].map(c=>c.textContent)}
+function err(t){$('we').textContent=t;const p=panes[1];p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')}
+wz.addEventListener('click',e=>{
+ const r=e.target.closest('.role');
+ if(r){role=r.dataset.r;wz.querySelectorAll('.role').forEach(x=>x.setAttribute('aria-pressed',x===r));
+  $('wb').hidden=role!=='Pembeli';$('wm').hidden=role!=='Merchant';
+  $('wt').textContent=role==='Pembeli'?'Biar kami carikan deal yang pas':'Biar kami siapkan akun usahamu';$('mcr').textContent=role==='Pembeli'?'Pembeli · Food Rescuer':'Merchant · Mitra Penyelamat';
+  setTimeout(()=>go(1),350);return}
+ const c=e.target.closest('.chip');
+ if(c){const g=c.parentElement,multi=g.dataset.m==='1',was=c.getAttribute('aria-pressed')==='true';
+  if(!multi)g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  c.setAttribute('aria-pressed',multi?String(!was):'true')}
+});
+$('wk').addEventListener('input',()=>$('wkv').textContent=$('wk').value);
+$('wback').addEventListener('click',()=>{$('we').textContent='';go(0,true)});
+$('wnext').addEventListener('click',()=>{
+ const n=$('wn').value.trim(),w=$('ww').value.trim(),u=$('wu').value.trim();
+ if(!n)return err('Isi nama kamu dulu.');
+ if(w.replace(/\D/g,'').length<9)return err('Nomor WhatsApp minimal 9 digit.');
+ if(role==='Merchant'&&!u)return err('Isi nama usahamu dulu.');
+ $('we').textContent='';
+ let msg,sum;
+ if(role==='Pembeli'){const a=picked('g-area')[0]||'-',c=picked('g-cat').join(', ')||'-';
+  msg='Halo Kak Niki, saya '+n+' (Pembeli, area '+a+', blind box favorit: '+c+') ingin gabung akses awal LUDES. Nomor WhatsApp saya: '+w+'.';
+  sum='Hai '+n+'! Perkiraan hemat sekitar Rp22.000 tiap blind box.'}
+ else{const j=picked('g-jenis')[0]||'-',k=+$('wk').value;
+  msg='Halo Kak Niki, saya '+n+' dari '+u+' ('+j+'), estimasi '+k+' box sisa per hari, ingin daftar sebagai merchant LUDES. Nomor WhatsApp saya: '+w+'.';
+  sum='Dengan '+k+' box per hari, potensi tambahan ±'+idr(k*30*18000*.85)+' per bulan untuk '+u+'.'}
+ $('wsum').textContent=sum;$('wsend').href=waLink(msg+' Kode referral: '+CODE+'.');
+ $('wref').textContent=CODE;$('wshare').href='https://wa.me/?text='+encodeURIComponent('Ayo selamatkan makanan sebelum ludes! Daftar akses awal LUDES pakai kode referral '+CODE+'.');
+ mc.classList.remove('done');void mc.offsetWidth;mc.classList.add('done');$('mca').textContent='Terdaftar';
+ const cc=$('wc');cc.innerHTML='';
+ for(let i=0;i<26;i++){const s=document.createElement('span');s.className='cf';const a=Math.random()*Math.PI*2,d=90+Math.random()*90;
+  s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');s.style.setProperty('--r',(Math.random()*540-270)+'deg');
+  s.style.background=['#C8F135','#FF5A1F','#FFB020','#1FD6A0'][i%4];cc.appendChild(s)}
+ go(2)});
+$('wreset').addEventListener('click',()=>{['wn','ww','wu'].forEach(i=>$(i).value='');wz.querySelectorAll('.chip,.role').forEach(x=>x.setAttribute('aria-pressed','false'));role='';$('mcn').textContent='Namamu di sini';$('mcr').textContent='Pilih peranmu';$('mca').textContent='Early Rescuer';mc.classList.remove('done');go(0,true)});
+
+// form (front-end only, legacy)
+document.getElementById('legacy')&&document.getElementById('legacy').addEventListener('submit',e=>{
+ e.preventDefault();
+ const d=new FormData(e.target),m=document.getElementById('msg');
+ if(!d.get('n').trim()||d.get('w').replace(/\D/g,'').length<9){m.style.color='#FF5A1F';m.textContent='Isi nama dan nomor WhatsApp yang valid (minimal 9 digit).';return}
+ const url=waLink('Halo Kak Niki, saya '+d.get('n').trim()+' ingin gabung akses awal LUDES sebagai '+d.get('r')+'. Nomor WhatsApp saya: '+d.get('w').trim()+'.');
+ m.style.color='#C8F135';m.textContent='Terima kasih, '+d.get('n').trim()+'. Jika WhatsApp tidak terbuka otomatis, ';
+ const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='klik di sini untuk mengirim pesan';a.style.textDecoration='underline';m.appendChild(a);m.append('.');
+ window.open(url,'_blank','noopener');e.target.reset();
+});
+</script>
+</body>
+</html>
